@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Site</title>
+<style>
+body {font-family: Arial; text-align:center; background:#222; color:white;}
+input, button {margin:10px; padding:10px;}
+.hidden {display:none;}
+</style>
+</head>
+<body>
+
+<div id="home">
+<h2>Hoş Geldin</h2>
+<button onclick="showLogin()">Giriş Yap</button>
+<button onclick="showRegister()">Kaydol</button>
+</div>
+
+<div id="login" class="hidden">
+<h2>Giriş</h2>
+<input id="email" placeholder="E-posta">
+<input id="pass" type="password" placeholder="Şifre">
+<button onclick="login()">Giriş</button>
+</div>
+
+<div id="register" class="hidden">
+<h2>Kayıt</h2>
+<input id="remail" placeholder="E-posta">
+<input id="rpass" type="password" placeholder="Şifre">
+<button onclick="register()">Kaydol</button>
+</div>
+
+<div id="main" class="hidden">
+<h2>Ana Sayfa</h2>
+<video width="300" controls>
+<source src="https://www.w3schools.com/html/mov_bbb.mp4">
+</video>
+<br><br>
+<button onclick="logout()">Çıkış</button>
+</div>
+
+<script>
+function hideAll(){
+document.getElementById("home").classList.add("hidden");
+document.getElementById("login").classList.add("hidden");
+document.getElementById("register").classList.add("hidden");
+document.getElementById("main").classList.add("hidden");
+}
+
+function showLogin(){hideAll();document.getElementById("login").classList.remove("hidden");}
+function showRegister(){hideAll();document.getElementById("register").classList.remove("hidden");}
+
+function register(){
+localStorage.setItem("email",document.getElementById("remail").value);
+localStorage.setItem("pass",document.getElementById("rpass").value);
+alert("Kayıt tamam");
+showLogin();
+}
+
+function login(){
+if(
+document.getElementById("email").value===localStorage.getItem("email") &&
+document.getElementById("pass").value===localStorage.getItem("pass")
+){
+hideAll();
+document.getElementById("main").classList.remove("hidden");
+}else{
+alert("Hatalı giriş");
+}
+}
+
+function logout(){
+hideAll();
+document.getElementById("home").classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
